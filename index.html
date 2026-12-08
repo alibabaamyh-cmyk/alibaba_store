@@ -1164,6 +1164,24 @@
                 <div class="remark">📌 <strong>備註：</strong>提供客戶使用照片、評價截圖或案例介紹，突出產品的實際應用效果和用戶滿意度</div>
                 <button class="btn btn-copy" onclick="copyPrompt('請將我提供的客戶案例照片、評價或使用效果進行拼貼展示，強調真實客戶反饋和成功案例。圖片格式：900x900px，可加入評分或評語')" style="background: #10b981; color: white; padding: 8px 16px; font-size: 12px; margin-top: 12px;">📋 複製 Prompt</button>
             </div>
+
+            <div class="prompt-card">
+                <h3>1️⃣1️⃣ 一次生成 6 張主圖</h3>
+                <div class="prompt-text" style="white-space: pre-line;">參考我的店鋪 [連結／圖片]，幫我設計 6 張產品圖片（1000×1000 px）：
+圖 1｜商品主圖：產品居中、攝影棚燈光、接近白色背景，右上角放公司 Logo
+圖 2｜真實使用場景（可加入使用細節）
+圖 3｜產品細節：材質、工藝、尺寸大小
+圖 4｜包裝圖：包裝方式、是否可客製
+圖 5｜認證組合圖（ISO／SGS／CE＋工廠照）
+圖 6｜售後 FAQ 圖（MOQ／交期／客製／運費）
+要求（不容失誤的底線）
+1. 確保原創：不使用真實品牌商標、名人肖像、競品 Logo
+2. 商品主體完全一致：不改結構、材質、顏色，同款同色同風格
+3. 所有圖片統一 1000×1000 px 方形構圖
+4. 主圖達商業攝影級：4K 清晰、自然光影、微景深、無 AI 痕跡
+5. 嚴禁：亂碼文字、扭曲或多餘手指、產品變形、多餘配件</div>
+                <button class="btn btn-copy" onclick="copyPrompt(this.parentElement.querySelector('.prompt-text').innerText)" style="background: #10b981; color: white; padding: 8px 16px; font-size: 12px; margin-top: 12px;">📋 複製 Prompt</button>
+            </div>
         </div>
 
         <!-- Tab 4: Business Scenarios -->
@@ -2002,8 +2020,9 @@ ${info}
         }
 
         function copyPrompt(text) {
+            const button = window.event ? window.event.target : null;
             navigator.clipboard.writeText(text).then(() => {
-                const button = event.target;
+                if (!button) return;
                 const originalText = button.textContent;
                 button.textContent = '✅ 已複製';
                 setTimeout(() => {
