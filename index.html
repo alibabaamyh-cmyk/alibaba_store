@@ -1057,6 +1057,7 @@
             <div class="button-group">
                 <button class="btn btn-primary" onclick="generateProductPrompt()">✨ 產出商詳頁 Prompt</button>
                 <button class="btn btn-primary" onclick="generateExtensionPrompt()" style="background: #ec4899;">🚀 產出拓品 Prompt</button>
+                <button class="btn btn-primary" onclick="generateTitlePrompt()" style="background: #7c3aed;">🏷️ 產出標題 Prompt</button>
             </div>
 
             <div id="productPromptOutput" class="prompt-output">
@@ -1071,6 +1072,13 @@
                     <button class="btn btn-copy" onclick="copyToClipboard('extensionPromptOutput')" style="background: #ec4899; padding: 8px 16px; font-size: 12px; min-width: auto;">📋 複製</button>
                 </div>
                 <pre id="extensionPromptText">點擊「產出拓品 Prompt」按鈕後，生成的內容將顯示在這裡...</pre>
+            </div>
+
+            <div id="titlePromptOutput" class="prompt-output" style="margin-top: 24px;">
+                <div class="copy-button-absolute">
+                    <button class="btn btn-copy" onclick="copyToClipboard('titlePromptOutput')" style="background: #7c3aed; padding: 8px 16px; font-size: 12px; min-width: auto;">📋 複製</button>
+                </div>
+                <pre id="titlePromptText">點擊「產出標題 Prompt」按鈕後，生成的內容將顯示在這裡...</pre>
             </div>
         </div>
 
@@ -1935,6 +1943,52 @@ ${coStyle !== '未填' ? '• 旺舖風格偏好：' + coStyle + '\n' : ''}${com
 
             document.getElementById('extensionPromptText').textContent = prompt;
             document.getElementById('extensionPromptOutput').classList.add('has-content');
+        }
+
+        function generateTitlePrompt() {
+            const productName = document.getElementById('productName').value.trim();
+            const description = document.getElementById('productDescription').value.trim();
+
+            if (!productName || !description) {
+                alert('請填寫「產品名稱」和「產品描述」');
+                return;
+            }
+
+            const specs = document.getElementById('specs').value.trim();
+            const certs = document.getElementById('specialCerts').value.trim();
+            const useCases = document.getElementById('useCases').value.trim();
+            const buyers = Array.from(document.querySelectorAll('.buyer-checkbox:checked'))
+                .map(cb => cb.value)
+                .join('、');
+
+            const info = [
+                ['產品名稱', productName],
+                ['核心賣點', description],
+                ['主要規格', specs],
+                ['目標客戶', buyers],
+                ['認證資訊', certs],
+                ['應用場景', useCases]
+            ].filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
+
+            const prompt = `① 角色設定
+你是一位阿里巴巴國際站產品標題優化專家，熟悉平台搜尋演算法邏輯，擅長幫外貿賣家生成高權重、高轉化的產品標題。
+
+② 產品資訊
+${info}
+
+③ 標題生成公式（不必 100% 套用）
+流量版｜核心關鍵詞 + 產品名稱 + 屬性詞1 + 屬性詞2 + 應用場景
+轉化版｜核心賣點 + 產品名稱 + 核心關鍵詞 + 差異化屬性 + 認證資訊
+長尾版｜應用場景 + 產品名稱 + 精確規格 + 替代資訊 + 特殊屬性
+
+④ 輸出要求：請完成以下 3 步
+第 1 步　提取 3 層關鍵詞：核心詞、屬性詞、場景詞各 3–5 個
+第 2 步　生成 3 版標題：流量版、轉化版、長尾版；每個標題 14–16個英文單詞，前 5字必須包含核心關鍵詞
+第 3 步　逐一自檢：字數、關鍵詞位置、違規詞、邏輯通順度，並標註每個標題的推薦使用場景
+＊14-16 字是買家閱讀最舒服、且不會被折疊的長度；複雜行業可適度延長。`;
+
+            document.getElementById('titlePromptText').textContent = prompt;
+            document.getElementById('titlePromptOutput').classList.add('has-content');
         }
 
         function copyToClipboard(elementId) {
